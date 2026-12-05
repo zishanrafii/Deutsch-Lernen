@@ -44,8 +44,9 @@ h2{font-size:1.8rem;font-weight:900;margin-bottom:.5rem;
 .btn-go:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,200,66,.35);}
 </style>
 <link href="/css/bottom-nav.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/motion-system.css">
 </head>
-<body>
+<body class="modern-theme">
 <div class="card">
   <div class="success-icon">🎉</div>
   <h2>Payment সফল!</h2>
@@ -140,5 +141,6 @@ requireAuth(async user => {
 import { renderBottomNav } from "/js/bottom-nav.js";
 renderBottomNav();
 </script>
+<script src="/js/motion-system.js" defer></script>
 </body>
 </html>

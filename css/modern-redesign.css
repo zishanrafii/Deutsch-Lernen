@@ -1,0 +1,137 @@
+/* Deutsch Lernen — Professional Modern UI Refresh
+   Shared visual layer only. Existing HTML, Firebase logic and learning interactions remain intact. */
+body.modern-theme{
+  --bg:#f4f6fb;--surface:#ffffff;--surface2:#ffffff;--surface3:#f7f9fc;
+  --border:rgba(19,40,67,.11);
+  --gold:#d9434e;--gold2:#b92e3a;--teal:#2866c8;--rose:#d95768;
+  --indigo:#6474d9;--emerald:#129775;--orange:#d97732;--violet:#8057c9;--sky:#3288cf;
+  --muted:#718096;--sub:#526277;--text:#17283f;
+  background:#f4f6fb!important;color:#17283f!important;
+  font-family:'Outfit','Noto Sans Bengali',sans-serif;
+}
+body.modern-theme::before{
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%,rgba(217,67,78,.055),transparent 62%),
+    radial-gradient(ellipse 55% 45% at 100% 100%,rgba(40,102,200,.055),transparent 60%)!important;
+}
+body.modern-theme::after{
+  background-image:linear-gradient(rgba(23,40,63,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(23,40,63,.025) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+}
+body.modern-theme a{transition:color .18s ease,border-color .18s ease,background .18s ease,transform .18s ease}
+body.modern-theme .wrap{max-width:1240px}
+body.modern-theme .topbar{
+  background:rgba(255,255,255,.92)!important;border:1px solid rgba(19,40,67,.10)!important;
+  box-shadow:0 10px 32px rgba(24,42,68,.08)!important;backdrop-filter:blur(18px);
+}
+body.modern-theme .logo-icon{
+  background:linear-gradient(135deg,rgba(217,67,78,.12),rgba(40,102,200,.10))!important;
+  border-color:rgba(217,67,78,.20)!important;box-shadow:none!important;
+}
+body.modern-theme .logo-text h1{
+  background:linear-gradient(120deg,#17283f 15%,#d9434e 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+body.modern-theme .logo-text p{color:#7b8798!important}
+body.modern-theme .nav-link{color:#596a80!important}
+body.modern-theme .nav-link:hover,
+body.modern-theme .nav-link.active{
+  color:#c93643!important;background:rgba(217,67,78,.07)!important;
+  border-color:rgba(217,67,78,.17)!important;
+}
+body.modern-theme .user-name{color:#263a52!important}
+body.modern-theme .user-avatar{border-color:rgba(217,67,78,.28)!important;box-shadow:none!important}
+body.modern-theme .btn-logout{
+  color:#c43d4b!important;background:rgba(217,67,78,.07)!important;
+  border-color:rgba(217,67,78,.19)!important;
+}
+body.modern-theme .hero{
+  color:#f7f9fd!important;
+  background:linear-gradient(118deg,#142943 0%,#1c385b 58%,#243e66 100%)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 18px 42px rgba(23,43,70,.16)!important;
+}
+body.modern-theme .hero :is(h1,h2,h3,p,.hero-sub,.hero-eyebrow,.hero-tag,.section-title){color:inherit}
+body.modern-theme .hero .hero-sub{color:rgba(242,247,255,.78)!important}
+body.modern-theme .hero .hero-eyebrow,
+body.modern-theme .hero .hero-tag{color:#ffd6d9!important}
+body.modern-theme .hero-stripe{background:linear-gradient(90deg,transparent,#e75c68 30%,#6ca5f4 72%,transparent)!important}
+body.modern-theme .hero-orb1,
+body.modern-theme .hero-orb2,
+body.modern-theme .hero-orb{opacity:.7}
+body.modern-theme :is(.card,.panel,.scard,.stat-card,.stat-box,.write-card,.topic-card,
+  .section-block,.sub-card,.plan-card,.intro-card,.filter-bar,.exam-card,.lb-section,
+  .tip-item,.feat-card,.feature-card,.fl-card,.passage-card,.audio-card,.level-card,
+  .journey-card,.challenge-card,.score-card,.dict-card,.result-card){
+  background:#fff!important;color:#17283f!important;
+  border-color:rgba(19,40,67,.10)!important;
+  box-shadow:0 8px 24px rgba(26,47,75,.055)!important;
+}
+body.modern-theme :is(.card,.topic-card,.level-card,.feat-card,.feature-card,.fl-card):hover{
+  transform:translateY(-4px);border-color:rgba(217,67,78,.24)!important;
+  box-shadow:0 16px 32px rgba(26,47,75,.10)!important;
+}
+body.modern-theme :is(.card,.topic-card,.level-card,.feat-card,.feature-card,.fl-card) :is(h1,h2,h3,h4,.card-title,.tc-name,.fc-title){color:#17283f}
+body.modern-theme :is(.card,.topic-card,.level-card,.feat-card,.feature-card,.fl-card) :is(p,.card-desc,.tc-desc,.fc-desc,.muted){color:#65758a}
+body.modern-theme .section-title,
+body.modern-theme .sec-title{color:#607086!important}
+body.modern-theme .section-title::after{background:rgba(23,40,63,.12)!important}
+body.modern-theme :is(.scard-v,.hstat-v,.stat-v,.score-val){color:#1d3552!important}
+body.modern-theme :is(.scard-l,.hstat-l,.stat-l,.score-meta,.progress-meta){color:#718096!important}
+body.modern-theme :is(.hstat,.stat-card){
+  background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.15)!important;
+}
+body.modern-theme .hero :is(.hstat-v,.hstat-l){color:#fff!important}
+body.modern-theme .hero :is(.hstat,.hero-stats .hstat){background:rgba(255,255,255,.10)!important}
+body.modern-theme :is(input,textarea,select){
+  color:#17283f!important;background:#fff!important;border-color:rgba(19,40,67,.16)!important;
+}
+body.modern-theme :is(input,textarea,select)::placeholder{color:#8b98a9!important}
+body.modern-theme :is(input,textarea,select):focus{
+  outline:none!important;border-color:#d9434e!important;box-shadow:0 0 0 3px rgba(217,67,78,.10)!important;
+}
+body.modern-theme :is(button,.btn-gold,.btn-primary,.btn-start,.btn-submit,.card-btn,.btn-action){
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+body.modern-theme :is(.btn-gold,.btn-primary,.btn-start,.btn-submit,.card-btn,.btn-action){
+  background:linear-gradient(135deg,#d9434e,#b92e3a)!important;color:#fff!important;
+  border-color:transparent!important;box-shadow:0 7px 16px rgba(185,46,58,.17)!important;
+}
+body.modern-theme :is(.btn-gold,.btn-primary,.btn-start,.btn-submit,.card-btn,.btn-action):hover{
+  transform:translateY(-2px);filter:brightness(1.04);
+}
+body.modern-theme .filter-btn,
+body.modern-theme .level-pill,
+body.modern-theme .ttab,
+body.modern-theme .ftab{
+  background:#fff!important;color:#526277!important;border-color:rgba(19,40,67,.12)!important;
+}
+body.modern-theme :is(.filter-btn,.level-pill,.ttab,.ftab).active{
+  color:#c93643!important;background:rgba(217,67,78,.08)!important;border-color:rgba(217,67,78,.24)!important;
+}
+body.modern-theme :is(.progress-track,.prog-track,.progress-bar,.journey-track){background:#e8edf4!important}
+body.modern-theme :is(.footer,.site-footer){background:#142943!important;color:#dbe5f2!important}
+body.modern-theme .footer :is(a,p,span){color:#dbe5f2}
+body.modern-theme .page-head h2{color:#1c3552}
+body.modern-theme .page-head p{color:#68788d}
+body.modern-theme .prompt-box{background:#fff7f7!important;border-color:rgba(217,67,78,.14)!important}
+body.modern-theme .prompt-text{color:#526277!important}
+body.modern-theme .score-item{border-color:rgba(23,40,63,.08)!important}
+body.modern-theme .score-val{color:#c93643!important}
+body.modern-theme .bottom-nav{background:rgba(255,255,255,.96)!important;border-color:rgba(19,40,67,.10)!important}
+body.modern-theme .bottom-nav a{color:#607086!important}
+body.modern-theme .bottom-nav a.active{color:#c93643!important}
+body.modern-theme .page .card{background:#fff!important;box-shadow:0 18px 48px rgba(26,47,75,.10)!important}
+body.modern-theme .logo-text p{letter-spacing:.7px}
+@media(max-width:760px){
+  body.modern-theme .wrap{padding-left:1rem;padding-right:1rem}
+  body.modern-theme .topbar{top:8px;border-radius:15px;padding:.75rem .9rem}
+  body.modern-theme .hero{border-radius:20px;padding:1.5rem}
+  body.modern-theme .dashboard-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  body.modern-theme *,body.modern-theme *::before,body.modern-theme *::after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;
+  }
+}

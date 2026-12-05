@@ -100,8 +100,11 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .nav-btn.gold:hover{background:var(--accent);color:#000;}
 @media(max-width:600px){.wrap{padding:1rem .9rem 3rem;}.skills-grid{grid-template-columns:repeat(2,1fr);}.hero h2{font-size:1.5rem;}.topbar{flex-direction:column;align-items:flex-start;}}
 </style>
+
+<link rel="stylesheet" href="../css/modern-redesign.css">
+<link rel="stylesheet" href="/css/motion-system.css">
 </head>
-<body>
+<body class="modern-theme">
 <div class="wrap">
   <div class="topbar">
     <div class="logo">
@@ -313,5 +316,6 @@ requireAuth(async user => {
   document.getElementById("btn-logout").onclick = async()=>{ await signOut(auth); location.href="../index.html"; };
 });
 </script>
+<script src="/js/motion-system.js" defer></script>
 </body>
 </html>

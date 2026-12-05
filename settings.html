@@ -86,8 +86,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .btn-danger:hover{background:rgba(251,113,133,.16);}
 </style>
 <link href="/css/bottom-nav.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/modern-redesign.css">
+<link rel="stylesheet" href="/css/motion-system.css">
 </head>
-<body>
+<body class="modern-theme">
 
 <div class="wrap">
 
@@ -302,5 +305,6 @@ requireAuth(async user => {
 import { renderBottomNav } from "/js/bottom-nav.js";
 renderBottomNav();
 </script>
+<script src="/js/motion-system.js" defer></script>
 </body>
 </html>

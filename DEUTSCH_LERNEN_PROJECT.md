@@ -1,6 +1,6 @@
 # 🇩🇪 Deutsch Lernen — Project Master Document
 > এই file টা নতুন Claude session-এ দিলে সে পুরো project বুঝতে পারবে এবং কাজ চালিয়ে যেতে পারবে।
-> **Last updated:** June 2026
+> **Last updated:** December 2026
 
 ---
 
@@ -464,3 +464,23 @@ firebase deploy
 2. Firestore Security Rules production-এ set করতে হবে
 3. Streak logic (daily login check) এখনো implement হয়নি
 4. admin.html-এ role check এখনো নেই
+
+
+---
+
+## 🎨 Professional Modern UI Refresh — December 2026
+
+A shared visual refresh was added without replacing the existing vanilla HTML/CSS/JS architecture or application logic.
+
+- Shared stylesheet: `css/modern-redesign.css`
+- Applied to 140 user-facing HTML pages, including the dashboard, authentication page, learning areas, grammar topics, quizzes, vocabulary levels, profile, social pages, and nested practice pages.
+- Visual direction: premium EdTech, light neutral surfaces, deep navy hero sections, German-red primary accents, blue secondary accents, softer borders, and restrained shadows.
+- Responsive behavior: tighter mobile gutters, compact top navigation, and adaptive dashboard cards.
+- Accessibility: visible focus treatment for form fields and reduced-motion support.
+- Existing Firebase, Firestore, Cloudinary, quiz, audio, writing, and learning-page JavaScript was intentionally left unchanged.
+- Excluded from this shared theme layer: `admin.html`, payment processing pages, `chat.html`, `import-passages.html`, and `coming-soon.html` to avoid disturbing their specialized layouts and flows.
+
+The older dark palette values documented above remain in individual page styles for backwards compatibility. The new shared stylesheet is loaded after each page's existing styles and overrides the visual layer for pages carrying `body.modern-theme`.
+
+### Change safety
+This is a visual-only pass. It does not implement missing features listed in the earlier checklist, change database schemas, alter authentication, or change payment behavior.

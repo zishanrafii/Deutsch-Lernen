@@ -14,8 +14,11 @@
 <link href="/css/user-menu.css" rel="stylesheet">
 <style>.user-section,#nav-avatar,#nav-name,#btn-logout,#btn-logout-top{display:none!important}</style>
 <link href="/css/bottom-nav.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/modern-redesign.css">
+<link rel="stylesheet" href="/css/motion-system.css">
 </head>
-<body>
+<body class="modern-theme">
 
 <div class="topbar">
   <div class="logo">
@@ -178,11 +181,27 @@ function renderCard() {
   const words = subLevels[currentSubIdx];
   const word = words[currentCardIdx];
   flipped = false;
+  document.getElementById("flash-card").classList.remove("is-flipped");
   document.getElementById("card-front").classList.remove("hidden");
-  document.getElementById("card-back").classList.add("hidden");
+  document.getElementById("card-back").classList.remove("hidden");
   document.getElementById("card-german").textContent = word.german;
   document.getElementById("card-bengali").textContent = word.bengali;
   document.getElementById("card-example").textContent = word.example;
+  let speakBtn = document.getElementById("dl-pronounce-word");
+  if (!speakBtn) {
+    speakBtn = document.createElement("button");
+    speakBtn.id = "dl-pronounce-word"; speakBtn.type = "button"; speakBtn.className = "dl-pronounce";
+    speakBtn.setAttribute("aria-label", "German শব্দের উচ্চারণ শুনুন");
+    speakBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (!("speechSynthesis" in window)) { showToast("এই browser-এ voice pronunciation support নেই।"); return; }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(document.getElementById("card-german").textContent);
+      utterance.lang = "de-DE"; utterance.rate = 0.86; window.speechSynthesis.speak(utterance);
+    });
+    document.getElementById("card-front").appendChild(speakBtn);
+  }
+  speakBtn.textContent = "🔊 উচ্চারণ শুনুন";
   document.getElementById("flash-sublevel-label").textContent = `Sub-level ${currentSubIdx + 1}`;
   document.getElementById("flash-count").textContent = `${currentCardIdx + 1} / ${words.length}`;
   document.getElementById("flash-bar").style.width = `${((currentCardIdx) / words.length) * 100}%`;
@@ -190,8 +209,7 @@ function renderCard() {
 
 document.getElementById("flash-card").addEventListener("click", () => {
   flipped = !flipped;
-  document.getElementById("card-front").classList.toggle("hidden", flipped);
-  document.getElementById("card-back").classList.toggle("hidden", !flipped);
+  document.getElementById("flash-card").classList.toggle("is-flipped", flipped);
 });
 
 async function markKnown() {
@@ -301,5 +319,6 @@ const dlIv = setInterval(() => { dlMirrorUserMenu(); if(++dlTries > 30) clearInt
 import { renderBottomNav } from "/js/bottom-nav.js";
 renderBottomNav();
 </script>
+<script src="/js/motion-system.js" defer></script>
 </body>
 </html>

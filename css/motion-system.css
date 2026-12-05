@@ -1,0 +1,157 @@
+/* Deutsch Lernen — Motion System / Premium Edition */
+:root{
+  --dl-motion-fast:180ms;
+  --dl-motion-mid:420ms;
+  --dl-motion-slow:760ms;
+  --dl-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+body.modern-theme{isolation:isolate}
+body.modern-theme::before{
+  animation:dl-ambient-drift 24s ease-in-out infinite alternate;
+  transform:translateZ(0);
+}
+body.modern-theme::after{animation:dl-grid-breathe 18s ease-in-out infinite alternate}
+@keyframes dl-ambient-drift{
+  0%{background-position:0% 0%,100% 100%,50% 50%;opacity:.8}
+  100%{background-position:8% 4%,92% 96%,54% 46%;opacity:1}
+}
+@keyframes dl-grid-breathe{from{opacity:.45}to{opacity:.9}}
+/* Topbar: gentle entrance and glass response */
+body.modern-theme .topbar{
+  animation:dl-topbar-in .72s var(--dl-ease) both;
+  transition:box-shadow .3s ease,background .3s ease,transform .3s ease;
+}
+@keyframes dl-topbar-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+/* Hero has layered light, not distracting flashing */
+body.modern-theme :is(.hero,.page-hero,.welcome-hero){
+  animation:dl-hero-in .9s var(--dl-ease) both;
+}
+body.modern-theme :is(.hero,.page-hero,.welcome-hero)::after{
+  content:"";position:absolute;inset:-45% auto -45% -35%;width:28%;
+  pointer-events:none;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+  animation:dl-hero-sheen 9s ease-in-out 1.2s infinite;
+}
+@keyframes dl-hero-in{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dl-hero-sheen{0%,58%{left:-38%;opacity:0}68%{opacity:1}100%{left:125%;opacity:0}}
+/* Cards: reveal when visible, elegant hover lift */
+body.modern-theme .dl-reveal{
+  opacity:0;transform:translateY(20px) scale(.99);
+  transition:opacity .65s var(--dl-ease),transform .65s var(--dl-ease);
+  transition-delay:var(--dl-delay,0ms);
+}
+body.modern-theme .dl-reveal.dl-visible{opacity:1;transform:translateY(0) scale(1)}
+body.modern-theme :is(.card,.panel,.scard,.stat-card,.stat-box,.write-card,.topic-card,
+ .section-block,.sub-card,.plan-card,.intro-card,.filter-bar,.exam-card,.lb-section,
+ .tip-item,.feat-card,.feature-card,.fl-card,.passage-card,.audio-card,.level-card,
+ .journey-card,.challenge-card,.score-card,.dict-card,.result-card){
+  transition:transform .35s var(--dl-ease),box-shadow .35s ease,border-color .35s ease;
+  will-change:transform;
+}
+body.modern-theme :is(button,.btn-gold,.btn-primary,.btn-start,.btn-submit,.card-btn,.btn-action,.nav-link){
+  position:relative;overflow:hidden;
+}
+body.modern-theme :is(button,.btn-gold,.btn-primary,.btn-start,.btn-submit,.card-btn,.btn-action)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.20) 48%,transparent 70%);
+  transform:translateX(-130%);transition:transform .7s var(--dl-ease);
+}
+body.modern-theme :is(button,.btn-gold,.btn-primary,.btn-start,.btn-submit,.card-btn,.btn-action):hover::after{transform:translateX(130%)}
+body.modern-theme .logo-icon{animation:dl-logo-float 5s ease-in-out infinite}
+@keyframes dl-logo-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
+/* Inputs and focus: clear, accessible feedback */
+body.modern-theme :is(input,textarea,select):focus{
+  animation:dl-focus-ring .45s ease-out;
+}
+@keyframes dl-focus-ring{0%{box-shadow:0 0 0 0 rgba(217,67,78,.18)}100%{box-shadow:0 0 0 4px rgba(217,67,78,.10)}}
+/* Scroll progress indicator is optional and injected by the companion script */
+#dl-scroll-progress{
+  position:fixed;z-index:9999;top:0;left:0;width:100%;height:3px;
+  transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,#d9434e,#e7a34b,#3288cf);
+  box-shadow:0 0 12px rgba(217,67,78,.28);pointer-events:none;
+}
+.dl-spotlight{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:radial-gradient(380px circle at var(--dl-x,50%) var(--dl-y,30%),rgba(50,136,207,.075),transparent 65%);
+  transition:opacity .35s ease;
+}
+@media(hover:hover) and (pointer:fine){body.modern-theme .dl-spotlight{opacity:1}}
+/* Motion must never compromise usability */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  body.modern-theme::before,body.modern-theme::after,
+  body.modern-theme .topbar,body.modern-theme .hero,
+  body.modern-theme .logo-icon,body.modern-theme .hero::after{
+    animation:none!important;transition:none!important
+  }
+  body.modern-theme .dl-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  #dl-scroll-progress{display:none!important}
+}
+
+
+/* ── Learning experience: journey, quizzes, flashcards and progress ── */
+body.modern-theme .roadmap .level-section{animation:dl-level-enter .65s var(--dl-ease) both;}
+body.modern-theme .roadmap .level-section:nth-child(2){animation-delay:80ms}
+body.modern-theme .roadmap .level-section:nth-child(3){animation-delay:150ms}
+body.modern-theme .roadmap .level-section:nth-child(4){animation-delay:220ms}
+body.modern-theme .roadmap .level-section:nth-child(5){animation-delay:290ms}
+body.modern-theme .roadmap .level-section:nth-child(6){animation-delay:360ms}
+@keyframes dl-level-enter{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.modern-theme .level-dot{box-shadow:0 0 0 0 rgba(245,200,66,.25);animation:dl-dot-pulse 3s ease-in-out infinite;}
+@keyframes dl-dot-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,200,66,0)}50%{box-shadow:0 0 0 7px rgba(245,200,66,.07)}}
+body.modern-theme .lh-mini-fill,body.modern-theme #journey-bar,body.modern-theme #xp-bar{transition:width 1.1s cubic-bezier(.16,1,.3,1)!important;position:relative;overflow:hidden;}
+body.modern-theme .lh-mini-fill::after,body.modern-theme #journey-bar::after,body.modern-theme #xp-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-100%);animation:dl-progress-shine 2.8s ease-in-out infinite;}
+@keyframes dl-progress-shine{to{transform:translateX(100%)}}
+
+/* Quiz: clear state transitions and readable feedback */
+body.modern-theme .q-card{animation:dl-question-in .42s var(--dl-ease) both;transform-origin:50% 80%;}
+@keyframes dl-question-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.modern-theme .opt-btn{animation:dl-option-in .38s var(--dl-ease) both;}
+body.modern-theme .opt-btn:nth-child(2){animation-delay:45ms}body.modern-theme .opt-btn:nth-child(3){animation-delay:90ms}body.modern-theme .opt-btn:nth-child(4){animation-delay:135ms}
+@keyframes dl-option-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+body.modern-theme .opt-btn.correct{animation:dl-correct-pop .42s ease both;}
+body.modern-theme .opt-btn.wrong{animation:dl-wrong-shake .38s ease both;}
+@keyframes dl-correct-pop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes dl-wrong-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+body.modern-theme .feedback-bar.correct,body.modern-theme .feedback-bar.wrong{animation:dl-feedback-in .32s var(--dl-ease) both;}
+@keyframes dl-feedback-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+body.modern-theme .sc-dot.correct,body.modern-theme .sc-dot.wrong{animation:dl-dot-pop .28s ease both;}
+@keyframes dl-dot-pop{50%{transform:scale(1.35)}}
+
+/* Real 3D flashcards; JS toggles .is-flipped and keeps both faces mounted. */
+body.modern-theme .flash-wrap{perspective:1200px;}
+body.modern-theme #flash-card.card{display:block;min-height:280px;padding:0;position:relative;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.25,1),box-shadow .35s ease;will-change:transform;}
+body.modern-theme #flash-card.card.is-flipped{transform:rotateY(180deg);box-shadow:0 24px 65px rgba(0,0,0,.34),0 0 34px var(--accent-glow);}
+body.modern-theme #flash-card .card-front,body.modern-theme #flash-card .card-back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+body.modern-theme #flash-card .card-front{transform:rotateY(0deg);}
+body.modern-theme #flash-card .card-back{transform:rotateY(180deg);background:linear-gradient(145deg,color-mix(in srgb,var(--accent1) 13%,#07111a),#101a2b);}
+body.modern-theme #flash-card .card-front.hidden,body.modern-theme #flash-card .card-back.hidden{display:flex!important;}
+body.modern-theme #flash-card .card-hint{animation:dl-hint-bob 2.2s ease-in-out infinite;}
+@keyframes dl-hint-bob{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.dl-pronounce{display:inline-flex;align-items:center;gap:7px;margin-top:1.1rem;padding:.55rem .9rem;border:1px solid var(--accent1);border-radius:999px;background:rgba(255,255,255,.06);color:var(--accent1);font:600 12px 'Outfit',sans-serif;cursor:pointer;}
+.dl-pronounce:hover{background:var(--accent-glow);transform:translateY(-2px)}
+body.modern-theme .flash-actions button{transition:transform .22s ease,box-shadow .22s ease;}
+body.modern-theme .flash-actions button:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+
+/* Dashboard metrics: subtle depth and responsive chart motion */
+body.modern-theme .stat-card{transform:translateZ(0);}
+body.modern-theme .stat-card .stat-value,body.modern-theme .hstat-v,body.modern-theme #h-xp,body.modern-theme #h-done{font-variant-numeric:tabular-nums;}
+body.modern-theme .progress-fill,body.modern-theme .sub-fill{transform-origin:left center;}
+body.modern-theme .goal-item{transition:transform .25s ease,border-color .25s ease;}
+body.modern-theme .goal-item:hover{transform:translateX(4px);}
+@media(max-width:640px){body.modern-theme #flash-card.card{min-height:245px;}body.modern-theme #flash-card .card-front,body.modern-theme #flash-card .card-back{padding:1.5rem 1rem;}}
+@media(prefers-reduced-motion:reduce){
+ body.modern-theme .roadmap .level-section,body.modern-theme .level-dot,body.modern-theme .q-card,body.modern-theme .opt-btn,body.modern-theme .feedback-bar,body.modern-theme .sc-dot,body.modern-theme #flash-card.card,body.modern-theme #flash-card .card-hint{animation:none!important;transition:none!important}
+ body.modern-theme .opt-btn,body.modern-theme .q-card{opacity:1!important;transform:none!important}
+}
+
+/* Dashboard level-progress donut chart: driven by the real XP percentage. */
+.dl-progress-chart{--dl-progress:0%;width:66px;height:66px;margin:.85rem 0 0 auto;border-radius:50%;display:grid;place-content:center;text-align:center;position:relative;background:conic-gradient(from -90deg,#f5c842 var(--dl-progress),rgba(255,255,255,.09) var(--dl-progress));box-shadow:0 0 24px rgba(245,200,66,.10);transition:background 1s cubic-bezier(.16,1,.3,1),transform .35s ease;}
+.dl-progress-chart::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#080e1a;border:1px solid rgba(255,255,255,.06);}
+.dl-progress-chart:hover{transform:scale(1.06) rotate(4deg);}
+.dl-ring-value,.dl-ring-label{position:relative;z-index:1;display:block;}
+.dl-ring-value{font:800 15px 'JetBrains Mono',monospace;color:#f5c842;line-height:1.1;}
+.dl-ring-label{font:600 8px 'Outfit',sans-serif;color:#94a3b8;margin-top:3px;}
+@media(prefers-reduced-motion:reduce){.dl-progress-chart{transition:none!important}}

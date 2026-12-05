@@ -8,8 +8,9 @@
 <link rel="stylesheet" href="css/admin.css">
 <link href="/css/user-menu.css" rel="stylesheet">
 <style>.user-section,#nav-avatar,#nav-name,#btn-logout,#btn-logout-top{display:none!important}</style>
+<link rel="stylesheet" href="/css/motion-system.css">
 </head>
-<body>
+<body class="modern-theme">
 
 <div class="wrap">
 
@@ -585,5 +586,6 @@ function dlMirrorUserMenu(){
 let dlTries = 0;
 const dlIv = setInterval(() => { dlMirrorUserMenu(); if(++dlTries > 30) clearInterval(dlIv); }, 250);
 </script>
+<script src="/js/motion-system.js" defer></script>
 </body>
 </html>

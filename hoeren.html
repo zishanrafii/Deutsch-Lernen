@@ -199,8 +199,11 @@ footer{border-top:1px solid rgba(255,255,255,.05);}
 <link href="/css/user-menu.css" rel="stylesheet">
 <style>.user-section,#nav-avatar,#nav-name,#btn-logout,#btn-logout-top{display:none!important}</style>
 <link href="/css/bottom-nav.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/modern-redesign.css">
+<link rel="stylesheet" href="/css/motion-system.css">
 </head>
-<body>
+<body class="modern-theme">
 <div class="topbar">
   <a href="dashboard.html" class="logo">
     <div class="logo-icon">&#x1F1E9;&#x1F1EA;</div>
@@ -573,5 +576,6 @@ const dlIv = setInterval(() => { dlMirrorUserMenu(); if(++dlTries > 30) clearInt
 import { renderBottomNav } from "/js/bottom-nav.js";
 renderBottomNav();
 </script>
+<script src="/js/motion-system.js" defer></script>
 </body>
 </html>
